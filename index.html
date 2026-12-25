@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Mamah ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg:#fff8f1;
+  --pink:#d99c98;
+  --dark:#614b43;
+  --muted:#967c72;
+}
+
+body {
+  background:var(--bg);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow:hidden;
+}
+
+h1,h2,.serif { font-family:'Playfair Display',serif; }
+
+.slide {
+  position:absolute;
+  inset:0;
+  min-height:100dvh;
+  padding:35px 22px 105px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(35px);
+  transition:opacity .6s ease, transform .6s ease, visibility .6s;
+}
+
+.slide.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+  z-index:1;
+}
+
+.slide.exit {
+  transform:translateX(-35px);
+}
+
+.one {
+  background:radial-gradient(ellipse at top,#f4dcd5,transparent 70%),var(--bg);
+}
+
+.two { background:#fff8f1; }
+.three { background:#f8e9e2; }
+.four { background:#fff8f1; }
+.five { background:#f8e9e2; }
+.six { background:linear-gradient(145deg,#f5ddd7,#fff4e9); }
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:10px;
+  color:#ae8078;
+  margin-bottom:20px;
+}
+
+h1 {
+  font-size:clamp(38px,9vw,65px);
+  line-height:1.2;
+  margin-bottom:20px;
+}
+
+h1 span { color:#c88d89; font-style:italic; }
+
+h2 {
+  font-size:clamp(29px,7vw,42px);
+  margin-bottom:17px;
+}
+
+p {
+  font-size:14px;
+  line-height:1.95;
+  color:var(--muted);
+  max-width:480px;
+}
+
+.main-photo {
+  width:min(72vw,260px);
+  height:290px;
+  object-fit:cover;
+  border-radius:140px 140px 20px 20px;
+  border:7px solid white;
+  margin-top:25px;
+  box-shadow:0 12px 35px #74584b20;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:min(100%,470px);
+  margin-top:20px;
+}
+
+.photo-grid img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:13px;
+  border:4px solid white;
+  box-shadow:0 7px 20px #74584b18;
+}
+
+.quote {
+  max-width:470px;
+  background:#fffaf5;
+  padding:30px 24px;
+  border-radius:18px;
+  line-height:2;
+  box-shadow:0 10px 30px #8a655018;
+  font-size:14px;
+  color:#806a60;
+}
+
+.letter {
+  width:min(100%,550px);
+  background:#fffdf9;
+  border-left:3px solid #d9a7a0;
+  padding:27px 23px;
+  border-radius:5px;
+  text-align:left;
+  font-size:13px;
+  line-height:1.95;
+  color:#79645b;
+  box-shadow:0 10px 30px #795e4c15;
+}
+
+.letter p { margin-bottom:14px; font-size:13px; }
+
+.letter h2 {
+  font-size:26px;
+  text-align:center;
+  color:#ae7b76;
+  margin-bottom:22px;
+}
+
+.signature {
+  margin-top:20px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:#b27e78;
+  font-size:18px;
+}
+
+.nav {
+  position:fixed;
+  z-index:5;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:17px 20px 25px;
+  background:linear-gradient(transparent,#fff8f1 35%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+
+.nav button {
+  border:0;
+  background:#bb8580;
+  color:white;
+  padding:12px 24px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.nav button:disabled {
+  opacity:.3;
+}
+
+.counter {
+  font-size:11px;
+  color:#a4867a;
+  min-width:42px;
+}
+
+.music {
+  position:fixed;
+  z-index:6;
+  right:15px;
+  top:15px;
+  background:#fffaf3dd;
+  border:1px solid #e8d0c8;
+  padding:10px 14px;
+  border-radius:30px;
+  color:#9e706c;
+  font-size:11px;
+}
+
+.progress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:#c98d88;
+  z-index:8;
+  width:0;
+  transition:width .5s;
+}
+
+.heart {
+  font-size:48px;
+  margin-bottom:20px;
+  animation:beat 1.4s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.15); }
+}
+
+@media(max-width:400px) {
+  .photo-grid img { height:150px; }
+  .letter { padding:22px 17px; }
+  .slide { padding-top:55px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<audio id="music" loop preload="auto">
+  <source src="music/pulang.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫ Musik
+</button>
+
+<!-- SLIDE 1 -->
+<section class="slide one active">
+  <div class="heart">❤️</div>
+  <div class="eyebrow">A little gift from my heart</div>
+  <h1>Untuk<br><span>Mamah</span></h1>
+  <p>
+    Ada sesuatu yang sudah lama ingin aku sampaikan.
+    Hari ini, aku ingin Mamah membacanya.
+  </p>
+  <img class="main-photo" src="images/mamah1.jpg" alt="Mamah">
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide two">
+  <div class="eyebrow">A special day</div>
+  <h1>Happy Birthday,<br><span>Mamah!</span> 🌷</h1>
+  <p>
+    Selamat bertambah usia, Mah.
+    Terima kasih sudah hadir di dunia dan menjadi
+    bagian paling berharga dalam hidupku.
+  </p>
+  <div class="heart" style="margin-top:25px">💗</div>
+  <p>Hari ini, semoga semua kebahagiaan datang untuk Mamah.</p>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide three">
+  <div class="eyebrow">Our little memories</div>
+  <h2>Kenangan Bersama Mamah</h2>
+  <p>
+    Setiap foto punya cerita.
+    Dan setiap cerita punya tempat tersendiri di hatiku.
+  </p>
+  <div class="photo-grid">
+    <img src="images/mamah1.jpg" alt="Kenangan 1">
+    <img src="images/mamah2.jpg" alt="Kenangan 2">
+    <img src="images/mamah3.jpg" alt="Kenangan 3">
+    <img src="images/mamah4.jpg" alt="Kenangan 4">
+  </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide four">
+  <div class="eyebrow">A place called home</div>
+  <div class="heart">🏡</div>
+  <h2>Rumah Adalah Mamah</h2>
+  <div class="quote">
+    Mungkin suatu hari nanti aku akan pergi jauh,
+    menjalani kehidupan sendiri dan bertemu banyak
+    hal di luar sana.
+
+    <br><br>
+
+    Tapi sejauh apa pun aku melangkah,
+    akan selalu ada satu tempat yang ingin aku tuju.
+
+    <br><br>
+
+    Tempat itu adalah rumah.
+    Tempat di mana ada Mamah.
+  </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide five">
+  <div class="eyebrow">A letter from my heart</div>
+  <h2>Surat Untuk Mamah ❤️</h2>
+
+  <div class="letter">
+    <h2>Untuk Mamah Tercinta</h2>
+
+    <p>Selamat ulang tahun, Mah.</p>
+
+    <p>
+      Terima kasih sudah menjadi rumah paling nyaman
+      untuk aku pulang. Terima kasih untuk setiap doa
+      yang mungkin tidak pernah aku dengar, setiap
+      pengorbanan yang mungkin tidak pernah aku lihat,
+      dan setiap kasih sayang yang selalu Mamah berikan
+      tanpa meminta balasan.
+    </p>
+
+    <p>
+      Maaf kalau selama ini aku masih sering membuat
+      Mamah kesal, belum bisa menjadi anak yang selalu
+      Mamah harapkan, atau belum cukup sering menunjukkan
+      betapa sayangnya aku sama Mamah.
+    </p>
+
+    <p>
+      Aku tahu, menjadi seorang ibu bukanlah hal yang
+      mudah. Ada banyak hal yang mungkin Mamah pendam
+      sendiri, banyak lelah yang tidak pernah Mamah
+      ceritakan, dan banyak pengorbanan yang mungkin
+      tidak akan pernah bisa aku balas satu per satu.
+    </p>
+
+    <p>
+      Mah, aku cuma ingin Mamah selalu sehat, panjang umur,
+      bahagia, dan diberikan banyak hal baik dalam hidup.
+      Semoga setiap doa baik Mamah satu per satu Allah
+      kabulkan.
+    </p>
+
+    <p>
+      Semoga ke depannya aku bisa menjadi anak yang
+      lebih baik, bisa membahagiakan Mamah, dan suatu
+      hari nanti bisa membuat Mamah bangga.
+    </p>
+
+    <p>
+      Kalau suatu saat nanti aku sudah punya kehidupan
+      sendiri, aku harap Mamah tahu bahwa sejauh apa pun
+      aku pergi, rumah akan selalu menjadi tempat yang
+      ingin aku tuju.
+    </p>
+
+    <p>
+      Karena buat aku, rumah bukan cuma tentang tempat,
+      tapi juga tentang Mamah.
+    </p>
+
+    <p>
+      Selamat ulang tahun, Mamah.
+      Terima kasih sudah menjadi Mamah terbaik dalam
+      hidupku. Aku sayang Mamah, lebih dari yang bisa
+      aku ungkapkan lewat kata-kata.
+    </p>
+
+    <div class="signature">
+      Dengan penuh cinta,<br>
+      Anakmu ❤️
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide six">
+  <div class="heart">🌷</div>
+  <div class="eyebrow">My biggest wishes</div>
+  <h1>Untuk Mamah,<br><span>Selamanya.</span></h1>
+  <p>
+    Semoga Allah selalu menjaga Mamah di setiap langkah,
+    memberikan kesehatan, umur yang berkah, hati yang
+    tenang, dan kebahagiaan yang tidak pernah putus.
+    <br><br>
+    Semoga aku masih punya banyak waktu untuk
+    membahagiakan Mamah, menemani Mamah, dan membuat
+    banyak kenangan indah bersama.
+    <br><br>
+    <b>Aku sayang Mamah, hari ini, esok, dan selamanya.</b>
+  </p>
+  <div class="heart" style="margin-top:25px">❤️</div>
+  <p>Made with love, especially for Mamah.</p>
+</section>
+
+<!-- NAVIGASI -->
+<div class="nav">
+  <button id="prev" onclick="changeSlide(-1)">← Kembali</button>
+  <span class="counter" id="counter">1 / 6</span>
+  <button id="next" onclick="changeSlide(1)">Lanjut →</button>
+</div>
+
+<script>
+let current = 0;
+
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const progress = document.getElementById('progress');
+
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+
+let musicStarted = false;
+
+function playMusic() {
+  music.play().then(() => {
+    musicStarted = true;
+    musicBtn.innerHTML = '♫ Musik Menyala';
+  }).catch(() => {
+    musicBtn.innerHTML = '♫ Tekan untuk Musik';
+  });
+}
+
+// Coba putar otomatis ketika halaman dibuka
+window.addEventListener('load', () => {
+  playMusic();
+});
+
+function toggleMusic() {
+  if (music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+    musicBtn.innerHTML = '♫ Musik Mati';
+  }
+}
+
+function changeSlide(direction) {
+  // Klik tombol menjadi kesempatan memulai musik
+  if (!musicStarted && music.paused) {
+    playMusic();
+  }
+
+  const nextIndex = current + direction;
+
+  if (nextIndex < 0 || nextIndex >= slides.length) return;
+
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit');
+
+  setTimeout(() => {
+    slides[current].classList.remove('exit');
+  }, 650);
+
+  current = nextIndex;
+  slides[current].classList.add('active');
+
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+  prev.disabled = current === 0;
+  next.textContent = current === slides.length - 1
+    ? 'Selesai ❤️'
+    : 'Lanjut →';
+
+  // Kembali ke bagian atas saat berganti slide
+  slides[current].scrollTop = 0;
+}
+
+prev.disabled = true;
+progress.style.width = `${100 / slides.length}%`;
+
+// Navigasi keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+</script>
+
+</body>
+</html>
